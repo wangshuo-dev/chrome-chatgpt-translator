@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>ChatGPT 翻译</h1>
+<label class="row">
+  <span>启用</span>
+  <input type="checkbox" id="enabled">
+</label>
+<label class="row">
+  <span>模式</span>
+  <select id="mode">
+    <option value="bilingual">双语对照</option>
+    <option value="replace">替换原文</option>
+    <option value="selection-only">仅划词/Alt 悬停</option>
+  </select>
+</label>
+<label class="row">
+  <span>目标语言</span>
+  <select id="targetLang">
+    <option>简体中文</option>
+    <option>繁体中文</option>
+    <option>English</option>
+    <option>日本語</option>
+    <option>한국어</option>
+    <option>Français</option>
+    <option>Deutsch</option>
+  </select>
+</label>
+<button id="translateNow">立即翻译本页</button>
+<button id="openOptions" class="secondary">更多设置</button>
+<p class="hint">提示：需先在浏览器登录 chatgpt.com（Plus）。按住 Alt 悬停段落可单段翻译。</p>
+<script src="popup.js"></script>
+</body>
+</html>

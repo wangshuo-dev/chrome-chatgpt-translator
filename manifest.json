@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT 网页翻译",
+  "version": "0.1.0",
+  "description": "复用 chatgpt.com 订阅会话，自动翻译网页、双语对照、划词/悬停翻译。",
+  "permissions": ["storage", "scripting", "activeTab", "contextMenus"],
+  "host_permissions": ["https://chatgpt.com/*", "<all_urls>"],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ChatGPT 网页翻译"
+  },
+  "options_page": "options/options.html"
+}
